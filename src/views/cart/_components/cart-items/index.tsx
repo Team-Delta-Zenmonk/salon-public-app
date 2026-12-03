@@ -178,7 +178,7 @@ export default function CartItem({ item }: Readonly<CartItemProps>) {
   const price = item.final_price ?? item.base_price;
   const gender = service?.gender;
   const selectedStaffId = item.staff?.uuid ?? item.staff_uuid ?? null;
-  const effectiveSalonId = salonId || salon?.uuid || service?.salon_id || item?.salon_id;
+  const effectiveSalonId = salon?.uuid || salonId;
 
   const [staffTotal, setStaffTotal] = useState(0);
   const [modalStaffList, setModalStaffList] = useState<any[]>([]);

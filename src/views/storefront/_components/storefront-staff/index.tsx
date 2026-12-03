@@ -18,7 +18,7 @@ interface SalonStaffProps {
 export default function SalonStaff({ staff, salonId }: Readonly<SalonStaffProps>) {
   const dispatch = useAppDispatch();
   const params = useParams();
-  const paramSalonId = (params?.salonSlug as string) || (params?.salonId as string);
+  const paramSalonId = params?.salonSlug as string;
   const effectiveSalonId = salonId || paramSalonId;
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedStaff, setSelectedStaff] = useState<any>(null);

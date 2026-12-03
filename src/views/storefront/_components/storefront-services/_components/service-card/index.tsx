@@ -28,7 +28,7 @@ export default function ServiceCard({ service, subServices, salon }: Readonly<{ 
 
   const hasSubServices = subServices.length > 0;
   const params = useParams();
-  const salonId = (params?.salonSlug as string) || (params?.salonId as string);
+  const salonId = params?.salonSlug as string;
   const dispatch = useAppDispatch();
   const { isAuthenticated, customer } = useAppSelector((s: RootState) => s.auth);
   const cart = useAppSelector((s: RootState) => s.cart);

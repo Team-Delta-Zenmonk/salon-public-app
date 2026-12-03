@@ -1,8 +1,16 @@
 import axios from "axios";
+import { getSalonSlug } from "../common/storefront-slug.utils";
 
 export const axiosInstance = axios.create({
   baseURL: process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8080",
   withCredentials: true,
+});
+
+axiosInstance.interceptors.request.use((config) => {
+  if (config.headers && !config.headers["x-salon-slug"] && !config.headers["x-salon-uuid"]) {
+    config.headers["x-salon-slug"] = getSalonSlug();
+  }
+  return config;
 });
 
 let isRefreshing = false;

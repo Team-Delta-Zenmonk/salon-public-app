@@ -18,7 +18,7 @@ import styles from "./storefront.module.css";
 
 export default function StorefrontPage() {
   const params = useParams();
-  const salonId = (params?.salonSlug as string) || (params?.salonId as string);
+  const salonId = params?.salonSlug as string;
   const searchParams = useSearchParams();
   const navigate = useStorefrontNavigate();
 
